@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Distant Love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Comfortaa:wght@300;500;700&family=Great+Vibes&family=Tajawal:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* إعدادات الصفحة العامة */
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            /* الخط الافتراضي للإنجليزي */
+            font-family: 'Comfortaa', cursive;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #5c2828;
+            transition: all 0.5s ease;
+        }
+
+        /* حاوية الصفحات */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* الشريط العلوي */
+        .top-bar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            left: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .controls-group {
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 8px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            gap: 5px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 20px;
+            transition: 0.3s;
+            opacity: 0.6;
+            font-family: 'Comfortaa', cursive;
+            /* خط الأزرار الإنجليزي */
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* تغيير خط الأزرار عند التحويل للعربي */
+        body.ar-mode .icon-btn {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .icon-btn.active {
+            background: #d63384;
+            color: white;
+            opacity: 1;
+            box-shadow: 0 2px 8px rgba(214, 51, 132, 0.3);
+        }
+
+        .music-btn {
+            font-size: 1.3rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* تصميم البطاقة */
+        .page {
+            position: absolute;
+            width: 85%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 35px;
+            box-shadow: 0 20px 40px rgba(214, 51, 132, 0.15);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            pointer-events: none;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        /* النصوص */
+        h2 {
+            color: #d63384;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+        }
+
+        /* تنسيق الإنجليزي */
+        h2 .lang-en {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            font-weight: 400;
+        }
+
+        /* تنسيق العربي - خط الرقعة */
+        h2 .lang-ar {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #555;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        /* تغيير خط الفقرات عند التحويل للعربي */
+        body.ar-mode p {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.2rem;
+            /* العربي يحتاج تكبير قليل */
+        }
+
+        /* الأزرار السفلية */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        button.nav-btn {
+            background: linear-gradient(135deg, #d63384 0%, #ff8da1 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-family: 'Comfortaa', cursive;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
+            flex: 1;
+            letter-spacing: 0.5px;
+        }
+
+        /* تغيير خط أزرار التنقل عند العربي */
+        body.ar-mode button.nav-btn {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+        }
+
+        button.nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        button.nav-btn.secondary {
+            background: white;
+            color: #d63384;
+            border: 2px solid #f8bbd0;
+            box-shadow: none;
+        }
+
+        button.nav-btn.secondary:hover {
+            background: #fff0f6;
+        }
+
+        /* إخفاء/إظهار اللغات */
+        .lang-ar {
+            display: none;
+        }
+
+        body.ar-mode .lang-en {
+            display: none;
+        }
+
+        body.ar-mode .lang-ar {
+            display: inline;
+        }
+
+        /* الخلفية */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.5rem;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+            filter: blur(1px);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body onclick="startMusic()">
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <div class="top-bar">
+        <div class="controls-group">
+            <button class="icon-btn music-btn" id="musicToggleBtn" onclick="toggleMusic(event)">
+                🎵
+            </button>
+        </div>
+
+        <div class="controls-group">
+            <button class="icon-btn active lang-btn" onclick="setLanguage('en')">En</button>
+            <button class="icon-btn lang-btn" onclick="setLanguage('ar')">عربي</button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="page active" id="page1">
+            <h2>
+                <span class="lang-en">Despite Distance..</span>
+                <span class="lang-ar">رغم المسافات..</span>
+            </h2>
+            <p>
+                <span class="lang-en">My love, my everything... 🌍💖 Even though the map shows miles between us, you are
+                    the closest person to my heart and soul. 🌹 You are here with me in every moment. Distance is just a
+                    number, but our love is the unshakeable truth. I love you more than the miles between us...
+                    ❤️✨</span>
+                <span class="lang-ar">حبيبتي، وأغلى ما في الوجود.. 🌍💖 رغم أن الخريطة تضع بيننا مسافات، إلا أنكِ أقرب
+                    الناس لقلبي وروحي. 🌹 أنتِ هنا معي في كل لحظة، في تفكيري قبل النوم وعند الاستيقاظ. المسافة مجرد رقم،
+                    لكن حبنا هو الحقيقة الوحيدة الثابتة. أحبك بحجم المسافة التي بيننا وأكثر.. ❤️✨</span>
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="nextPage(2)" style="width: 100%;">
+                    <span class="lang-en">Start ❤️</span>
+                    <span class="lang-ar">لنبدأ ❤️</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="page" id="page2">
+            <h2>
+                <span class="lang-en">Longing & Patience</span>
+                <span class="lang-ar">الشوق والصبر</span>
+            </h2>
+            <p>
+                <span class="lang-en">I know waiting is hard... 😔💔 Sometimes I look at the moon and imagine you
+                    looking at it too, and my soul feels at peace. Every minute apart brings us closer to our meeting.
+                    💪🏻 I am so proud of you and our patience. You are worth all this waiting because you are
+                    irreplaceable. 💎⏳🌸</span>
+                <span class="lang-ar">أعلم أن الانتظار صعب، وأن الشوق يملأ قلوبنا.. 😔💔 أحياناً أنظر إلى القمر وأتخيل
+                    أنكِ تنظرين إليه في نفس اللحظة، فتطمئن روحي. كل دقيقة تمر ونحن بعيدان تقربنا أكثر من لحظة اللقاء.
+                    💪🏻 أنا فخور جداً بكِ وبصبرنا. أنتِ تستحقين كل هذا الانتظار، لأنكِ جوهرة لا تعوض. 💎⏳🌸</span>
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn secondary" onclick="prevPage(1)">
+                    <span class="lang-en">Back</span>
+                    <span class="lang-ar">السابق</span>
+                </button>
+                <button class="nav-btn" onclick="nextPage(3)">
+                    <span class="lang-en">Next 🌹</span>
+                    <span class="lang-ar">التالي 🌹</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="page" id="page3">
+            <h2>
+                <span class="lang-en">You Are My World</span>
+                <span class="lang-ar">أنتِ عالمي</span>
+            </h2>
+            <p>
+                <span class="lang-en">Did you know? Your voice is my favorite melody... 🎶 Even apart, your laughter
+                    makes gardens bloom in my heart. 🌷 Your small details, your words, the way you speak are engraved
+                    in my memory. I don't just love you; I am addicted to your presence. You are my whole world.
+                    🌏💑💌</span>
+                <span class="lang-ar">هل تعلمين؟ صوتك هو أغنيتي المفضلة.. 🎶 حتى ونحن بعيدان، ضحكتك تصلني وتزهر في قلبي
+                    بساتين من الورد. 🌷 تفاصيلك الصغيرة، كلماتك، وطريقتك في الحديث محفورة في ذاكرتي. أنا لا أحبك فقط،
+                    أنا مدمن على وجودك في حياتي.. أنتِ عالمي كله. 🌏💑💌</span>
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn secondary" onclick="prevPage(2)">
+                    <span class="lang-en">Back</span>
+                    <span class="lang-ar">السابق</span>
+                </button>
+                <button class="nav-btn" onclick="nextPage(4)">
+                    <span class="lang-en">Next ✨</span>
+                    <span class="lang-ar">التالي ✨</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="page" id="page4">
+            <h2>
+                <span class="lang-en">Our Future</span>
+                <span class="lang-ar">مستقبلنا معاً</span>
+            </h2>
+            <p>
+                <span class="lang-en">Close your eyes... 🙈✨ Someday, no screens will separate us. We will be under one
+                    roof, and I will make up for every lonely moment. This is my promise: to do everything to be
+                    together, to make real memories, holding hands forever. The future is bright because you are in it.
+                    🚀🌟👰🏻‍♀️</span>
+                <span class="lang-ar">أغمضي عينيكِ وتخيلي معي.. 🙈✨ يوماً ما، لن تكون هناك شاشات تفصلنا. سنكون تحت سقف
+                    واحد، وسأعوضك عن كل لحظة وحدة. هذا وعد مني: سأبذل كل جهدي لنكون معاً، ولتكون يدي في يدكِ للأبد.
+                    المستقبل مشرق وجميل لأنكِ فيه. 🚀🌟👰🏻‍♀️</span>
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn secondary" onclick="prevPage(3)">
+                    <span class="lang-en">Back</span>
+                    <span class="lang-ar">السابق</span>
+                </button>
+                <button class="nav-btn" onclick="nextPage(5)">
+                    <span class="lang-en">Next 🚀</span>
+                    <span class="lang-ar">التالي 🚀</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="page" id="page5">
+            <h2>
+                <span class="lang-en">Forever Yours..</span>
+                <span class="lang-ar">إلى الأبد..</span>
+            </h2>
+            <p>
+                <span class="lang-en">I made this site to remind you: You are always in my heart. ❤️🔐 No matter the
+                    distance, you are my heartbeat. Thank you for this great love. I love you today, tomorrow, and
+                    forever. Be well for me, because my happiness is tied to yours. I love you, my princess.
+                    👑💋♾️</span>
+                <span class="lang-ar">صنعت هذا الموقع لأذكركِ: أنكِ في قلبي دائماً.. ❤️🔐 مهما كنتِ بعيدة، أنتِ نبضي.
+                    شكراً لأنكِ في حياتي وشكراً على هذا الحب العظيم. أحبك اليوم، وغداً، وإلى آخر العمر. كوني بخير لأجلي،
+                    لأن سعادتي مرتبطة بسعادتك. أحبــك جداً يا أميرتي. 👑💋♾️</span>
+            </p>
+            <div class="nav-buttons">
+                <button class="nav-btn secondary" onclick="prevPage(4)">
+                    <span class="lang-en">Back</span>
+                    <span class="lang-ar">السابق</span>
+                </button>
+                <button class="nav-btn" onclick="nextPage(1)">
+                    <span class="lang-en">Replay 🔄</span>
+                    <span class="lang-ar">من البداية 🔄</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let musicStarted = false;
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicToggleBtn');
+
+        // بدء الموسيقى
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().then(() => {
+                    musicStarted = true;
+                    musicBtn.classList.add('active');
+                    musicBtn.style.animation = 'none';
+                }).catch(error => {
+                    console.log("Autoplay prevented");
+                });
+            }
+        }
+
+        // زر التحكم بالموسيقى
+        function toggleMusic(event) {
+            event.stopPropagation();
+            if (music.paused) {
+                music.play();
+                musicBtn.classList.add('active');
+                musicBtn.textContent = '🎵';
+            } else {
+                music.pause();
+                musicBtn.classList.remove('active');
+                musicBtn.textContent = '🔇';
+            }
+            musicStarted = true;
+        }
+
+        // تغيير اللغة مع تعديل الاتجاه RTL/LTR
+        function setLanguage(lang) {
+            const body = document.body;
+            const html = document.documentElement;
+            const btns = document.querySelectorAll('.lang-btn');
+
+            if (lang === 'ar') {
+                body.classList.add('ar-mode');
+                html.setAttribute('dir', 'rtl'); // تحويل الاتجاه لليمين
+                btns[0].classList.remove('active');
+                btns[1].classList.add('active');
+            } else {
+                body.classList.remove('ar-mode');
+                html.setAttribute('dir', 'ltr'); // تحويل الاتجاه لليسار
+                btns[1].classList.remove('active');
+                btns[0].classList.add('active');
+            }
+        }
+
+        // التنقل بين الصفحات
+        function nextPage(pageNum) { changePage(pageNum); }
+        function prevPage(pageNum) { changePage(pageNum); }
+
+        function changePage(pageNum) {
+            const activePage = document.querySelector('.page.active');
+            activePage.classList.remove('active');
+            activePage.style.transform = "translateY(-50px) scale(0.9)";
+            setTimeout(() => {
+                activePage.style.transform = "";
+                const newPage = document.getElementById('page' + pageNum);
+                newPage.classList.add('active');
+            }, 400);
+        }
+
+        // قلوب متحركة
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = Math.random() > 0.7 ? '💖' : (Math.random() > 0.5 ? '❤️' : '🌸');
+            heart.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 5 + 5;
+            heart.style.animationDuration = duration + 's';
+            container.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+        setInterval(createHearts, 400); 
+    </script>
+</body>
+
+</html>
